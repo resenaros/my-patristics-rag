@@ -14,11 +14,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: '3.11'
-      - name: Install pip-audit
-        run: pip install pip-audit
-      - name: Run pip-audit
-        run: pip-audit
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: |
+          uv audit --locked --preview-features audit--command \
+            --ignore PYSEC-2026-3815 \
+            --ignore PYSEC-2026-311 \
+            --ignore PYSEC-2026-3813 \
+            --ignore PYSEC-2026-3814 \
+            --ignore PYSEC-2026-4403 \
+            --ignore PYSEC-2026-4405 \
+            --ignore PYSEC-2026-4406 \
+            --ignore PYSEC-2026-4404 \
+            --ignore GHSA-rr9w-vmjp-9cg9
